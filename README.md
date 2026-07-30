@@ -2,7 +2,7 @@
 
 <img src="images/petss.png" alt="LinuxPet" width="200"/>
 
-# 🐾 LinuxPet
+# LinuxPet
 
 **A multi-pet animated Linux desktop companion — written in Rust**
 
