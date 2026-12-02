@@ -48,6 +48,7 @@ anyhow      = "1"
 
 # Cross-platform directories (~/.config, ~/.local/share)
 dirs        = "5"
+tempfile    = "3"
 
 [profile.release]
 opt-level   = 3
