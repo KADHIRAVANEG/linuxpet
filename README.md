@@ -45,7 +45,7 @@ Scale must be between 0.5 and 3.0. Monitor selection, startup wait and walking s
 
 ## Plugins
 
-Plugin manifests and GIFs are discovered and validated at startup. Rendering a selected plugin and live reload are unfinished; plugin selection currently falls back to Cat. See [the plugin specification](docs/plugin-spec.md).
+Plugin manifests and GIFs are discovered and validated at startup. Selected plugins render their own GIF animations; missing optional animations fall back to idle. Live reload remains unfinished. Start a plugin with `--pet my_pet` for a manifest named `My Pet`. See [the plugin specification](docs/plugin-spec.md).
 
 ## Development
 

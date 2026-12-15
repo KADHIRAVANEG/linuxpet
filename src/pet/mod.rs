@@ -1,6 +1,7 @@
 pub mod cat;
 pub mod dog;
 pub mod fish;
+pub mod plugin;
 
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
