@@ -1,6 +1,6 @@
 [package]
 name        = "linuxpet"
-version     = "0.1.0"
+version     = "0.1.1"
 edition     = "2021"
 description = "Multi-pet Linux desktop companion with system stats HUD"
 license     = "MIT"
@@ -48,6 +48,7 @@ anyhow      = "1"
 
 # Cross-platform directories (~/.config, ~/.local/share)
 dirs        = "5"
+tempfile    = "3"
 
 [profile.release]
 opt-level   = 3

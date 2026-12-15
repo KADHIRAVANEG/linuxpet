@@ -39,10 +39,7 @@ pub struct Args {
 
 fn main() -> Result<()> {
     // Initialise logger — use RUST_LOG=debug linuxpet for verbose output
-    env_logger::Builder::from_env(
-        env_logger::Env::default().default_filter_or("info"),
-    )
-    .init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
 
     let args = Args::parse();
     info!("LinuxPet v{} starting", env!("CARGO_PKG_VERSION"));
@@ -64,12 +61,17 @@ fn main() -> Result<()> {
         config.stats.enabled = false;
     }
     if let Some(scale) = args.scale {
+        anyhow::ensure!(scale.is_finite(), "--scale must be finite");
         config.window.scale = scale.clamp(0.5, 3.0);
     }
 
-    info!("Pet: {:?}  Position: ({}, {})  Stats: {}  Scale: {}",
+    config.validate()?;
+
+    info!(
+        "Pet: {:?}  Position: ({}, {})  Stats: {}  Scale: {}",
         config.pet.kind,
-        config.window.x, config.window.y,
+        config.window.x,
+        config.window.y,
         config.stats.enabled,
         config.window.scale,
     );
