@@ -1,6 +1,6 @@
 [package]
 name        = "linuxpet"
-version     = "0.1.0"
+version     = "0.1.1"
 edition     = "2021"
 description = "Multi-pet Linux desktop companion with system stats HUD"
 license     = "MIT"

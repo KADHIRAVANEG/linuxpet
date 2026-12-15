@@ -270,11 +270,18 @@ impl App {
                 return;
             }
         };
+        // Transparent pixels must be 0x00000000 so the compositor
+        // shows the desktop through them. Alpha=0 → write nothing.
         for (dst, src) in buf.iter_mut().zip(physical.pixels()) {
-            *dst = ((src.alpha() as u32) << 24)
-                | ((src.red() as u32) << 16)
-                | ((src.green() as u32) << 8)
-                | (src.blue() as u32);
+            let a = src.alpha() as u32;
+            *dst = if a == 0 {
+                0x00_00_00_00
+            } else {
+                (a << 24)
+                    | ((src.red() as u32) << 16)
+                    | ((src.green() as u32) << 8)
+                    | (src.blue() as u32)
+            };
         }
         if let Err(e) = buf.present() {
             warn!("surface.present: {e}");
