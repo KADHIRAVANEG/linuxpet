@@ -674,17 +674,13 @@ fn make_pet(kind: &PetKind, plugins: &[LoadedPlugin]) -> Box<dyn Pet> {
         PetKind::Dog => Box::new(Dog::new()),
         PetKind::Fish => Box::new(Fish::new()),
         PetKind::Plugin(name) => {
-            if plugins
+            if let Some(plugin) = plugins
                 .iter()
-                .any(|p| p.kind == PetKind::Plugin(name.clone()))
+                .find(|p| p.kind == PetKind::Plugin(name.clone()))
             {
-                warn!(
-                    "Plugin '{}' found but wrapper not yet implemented — using Cat",
-                    name
-                );
-            } else {
-                warn!("Plugin '{}' not found — falling back to Cat", name);
+                return Box::new(crate::pet::plugin::PluginPet::new(plugin));
             }
+            warn!("Plugin '{}' not found — falling back to Cat", name);
             Box::new(Cat::new())
         }
     }
