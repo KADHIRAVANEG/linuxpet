@@ -56,11 +56,11 @@ pub struct LoadedPlugin {
     pub name: String,
     pub kind: PetKind,
     pub manifest: PluginManifest,
-    pub idle_frames: Vec<RgbaFrame>,
-    pub walk_frames: Vec<RgbaFrame>,
-    pub sleep_frames: Vec<RgbaFrame>,
-    pub interact_frames: Vec<RgbaFrame>,
-    pub alert_frames: Vec<RgbaFrame>,
+    pub idle_frames: std::sync::Arc<[RgbaFrame]>,
+    pub walk_frames: std::sync::Arc<[RgbaFrame]>,
+    pub sleep_frames: std::sync::Arc<[RgbaFrame]>,
+    pub interact_frames: std::sync::Arc<[RgbaFrame]>,
+    pub alert_frames: std::sync::Arc<[RgbaFrame]>,
 }
 
 impl LoadedPlugin {
@@ -188,11 +188,11 @@ pub fn load_one(dir: &Path) -> Result<LoadedPlugin> {
         name,
         kind,
         manifest,
-        idle_frames,
-        walk_frames,
-        sleep_frames,
-        interact_frames,
-        alert_frames,
+        idle_frames: idle_frames.into(),
+        walk_frames: walk_frames.into(),
+        sleep_frames: sleep_frames.into(),
+        interact_frames: interact_frames.into(),
+        alert_frames: alert_frames.into(),
     })
 }
 

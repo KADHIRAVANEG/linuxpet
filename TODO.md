@@ -9,7 +9,7 @@ Remaining tasks from the repository review. The completed bug fixes are covered 
 - [ ] Add fuzz tests for malformed GIFs, plugin manifests, and configuration files.
 - [ ] Add regression tests for dragging, display scaling, redraw scheduling, and stats-thread shutdown.
 - [ ] Check plugin-path handling against concurrent symlink replacement.
-- [ ] Make plugin selection display the selected plugin instead of falling back to Cat.
+- [x] Make plugin selection display the selected plugin instead of falling back to Cat.
 - [ ] Connect the existing plugin watcher to the application so hot reload works.
 - [ ] Implement or remove unused configuration options, including monitor selection, startup wait, and walking speed.
 - [ ] Complete walking movement and screen-edge handling.

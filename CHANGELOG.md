@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Render selected custom plugins with their own animations and idle fallbacks.
+- Share decoded sprite buffers between the registry and active pet.
+
 ## 0.1.1 — 2026-12-15
 
 - Replace placeholder built-in sprites with generated cat, dog and fish artwork.

@@ -17,4 +17,4 @@ Only idle is required. All listed sprites must decode as GIFs. Paths must remain
 
 Limits: 64 KiB manifest, 4 MiB per sprite file, 1024 pixels per dimension, 256 frames and 32 MiB decoded per GIF, 64 MiB decoded per plugin, 128 MiB across plugins and 32 plugins.
 
-The optional behaviour table accepts walk_chance, sleep_after and walk_speed, but these settings are not applied. Plugins are validated at startup; rendering and live reload are pending implementation.
+The optional behaviour table accepts walk_chance, sleep_after and walk_speed, but these settings are not applied. Plugins are validated at startup; selected plugins render their own sprites, with idle fallback for missing optional animations. Live reload is pending implementation.
